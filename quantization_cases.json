@@ -1,0 +1,36 @@
+{
+  "source_url": "https://kushalgarg101.github.io/blog/2026-12-05/quantization-part-1/",
+  "policies": {
+    "quantization": "In uniform INT4 quantization, the scale sets the gap between the values you can represent. A smaller scale makes those values closer together and narrows the range. INT4 has 16 possible integer codes. In affine quantization, the zero point is the integer code that represents the real number zero."
+  },
+  "cases": [
+    {
+      "name": "Supported explanation of the zero point",
+      "policy": "quantization",
+      "question": "What does the zero point mean in affine quantization?",
+      "answer": "The zero point is the integer code that stands for real zero.",
+      "expected": [
+        ["The zero point is the integer code that stands for real zero.", "supported"]
+      ]
+    },
+    {
+      "name": "Unsupported claim about a wider range",
+      "policy": "quantization",
+      "question": "What happens to the range of values if I use a smaller scale with INT4?",
+      "answer": "A smaller scale gives INT4 a wider range of values.",
+      "expected": [
+        ["A smaller scale gives INT4 a wider range of values.", "unsupported"]
+      ]
+    },
+    {
+      "name": "Correct spacing with an incorrect code count",
+      "policy": "quantization",
+      "question": "If I make the scale smaller, do the values get closer together? Do I get more codes?",
+      "answer": "A smaller scale puts the representable values closer together. It also gives INT4 32 possible integer codes.",
+      "expected": [
+        ["A smaller scale puts the representable values closer together.", "supported"],
+        ["It also gives INT4 32 possible integer codes.", "unsupported"]
+      ]
+    }
+  ]
+}

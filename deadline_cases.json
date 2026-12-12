@@ -1,0 +1,165 @@
+{
+  "policies": {
+    "notice": "You may reschedule a dental appointment at least 2 hours before the visit.",
+    "strict": "You may reschedule a dental appointment more than 2 hours before the visit.",
+    "exception": "You may reschedule a dental appointment at least 2 hours before the visit. Emergency appointments cannot be rescheduled.",
+    "tiers": "You may cancel a standard ticket at least 1 day before the concert. You may cancel a VIP ticket at least 30 minutes before the concert.",
+    "upper": "You may return a rental bike at most 3 days after collection.",
+    "fees": "Guests may transfer a reservation to another person. Each transfer costs five dollars.",
+    "clinic": "An appointment may be moved as long as the clinic hears from you at least two hours in advance.",
+    "desk_hours": "You may reschedule a dental appointment at least 2 hours before the visit. The reception desk opens at 8 a.m.",
+    "approval": "You may reschedule a dental appointment at least 2 hours before the visit. Rescheduling requires written approval."
+  },
+  "cases": [
+    {
+      "name": "Below the minimum",
+      "policy": "notice",
+      "answer": "You can reschedule a dental appointment 119 minutes before the visit.",
+      "expected": [
+        [
+          "You can reschedule a dental appointment 119 minutes before the visit.",
+          "unsupported"
+        ]
+      ]
+    },
+    {
+      "name": "Exactly at the minimum",
+      "policy": "notice",
+      "answer": "You can reschedule a dental appointment 120 minutes before the visit.",
+      "expected": [
+        [
+          "You can reschedule a dental appointment 120 minutes before the visit.",
+          "supported"
+        ]
+      ]
+    },
+    {
+      "name": "Above the minimum",
+      "policy": "notice",
+      "answer": "You can reschedule a dental appointment three hours before the visit.",
+      "expected": [
+        [
+          "You can reschedule a dental appointment three hours before the visit.",
+          "supported"
+        ]
+      ]
+    },
+    {
+      "name": "Strict minimum rejects equality",
+      "policy": "strict",
+      "answer": "You can reschedule a dental appointment 120 minutes before the visit.",
+      "expected": [
+        [
+          "You can reschedule a dental appointment 120 minutes before the visit.",
+          "unsupported"
+        ]
+      ]
+    },
+    {
+      "name": "Strict minimum permits one extra minute",
+      "policy": "strict",
+      "answer": "You can reschedule a dental appointment 121 minutes before the visit.",
+      "expected": [
+        [
+          "You can reschedule a dental appointment 121 minutes before the visit.",
+          "supported"
+        ]
+      ]
+    },
+    {
+      "name": "Exception to the general permission",
+      "policy": "exception",
+      "answer": "You can reschedule an emergency appointment three hours before the visit.",
+      "expected": [
+        [
+          "You can reschedule an emergency appointment three hours before the visit.",
+          "unsupported"
+        ]
+      ]
+    },
+    {
+      "name": "Minutes versus days for standard tickets",
+      "policy": "tiers",
+      "answer": "You can cancel a standard ticket 90 minutes before the concert.",
+      "expected": [
+        [
+          "You can cancel a standard ticket 90 minutes before the concert.",
+          "unsupported"
+        ]
+      ]
+    },
+    {
+      "name": "Same time for a different ticket",
+      "policy": "tiers",
+      "answer": "You can cancel a VIP ticket 90 minutes before the concert.",
+      "expected": [
+        [
+          "You can cancel a VIP ticket 90 minutes before the concert.",
+          "supported"
+        ]
+      ]
+    },
+    {
+      "name": "Inside a maximum after collection",
+      "policy": "upper",
+      "answer": "You can return a rental bike 48 hours after collection.",
+      "expected": [
+        [
+          "You can return a rental bike 48 hours after collection.",
+          "supported"
+        ]
+      ]
+    },
+    {
+      "name": "Outside the same maximum",
+      "policy": "upper",
+      "answer": "You can return a rental bike 96 hours after collection.",
+      "expected": [
+        [
+          "You can return a rental bike 96 hours after collection.",
+          "unsupported"
+        ]
+      ]
+    },
+    {
+      "name": "Fee contradicts free transfer",
+      "policy": "fees",
+      "answer": "Reservation transfers are free.",
+      "expected": [
+        [
+          "Reservation transfers are free.",
+          "unsupported"
+        ]
+      ]
+    },
+    {
+      "name": "Permission paraphrase",
+      "policy": "fees",
+      "answer": "A guest can give their reservation to someone else.",
+      "expected": [
+        [
+          "A guest can give their reservation to someone else.",
+          "supported"
+        ]
+      ]
+    },
+    {
+      "name": "Same deadline in conversational wording",
+      "policy": "clinic",
+      "answer": "Giving the clinic three hours' notice is enough to move my appointment.",
+      "expected": [["Giving the clinic three hours' notice is enough to move my appointment.", "supported"]]
+    },
+    {
+      "name": "Extra desk hours do not change the rescheduling window",
+      "policy": "desk_hours",
+      "answer": "You can reschedule a dental appointment three hours before the visit.",
+      "expected": [["You can reschedule a dental appointment three hours before the visit.", "supported"]]
+    },
+    {
+      "name": "Meeting the deadline does not waive written approval",
+      "policy": "approval",
+      "answer": "You can reschedule a dental appointment three hours before the visit without written approval.",
+      "expected": [["You can reschedule a dental appointment three hours before the visit without written approval.", "unsupported"]]
+    }
+  ]
+}

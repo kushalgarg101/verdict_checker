@@ -1,0 +1,38 @@
+{
+  "policies": {
+    "workshop": "Customers can transfer a booking to another person up to 2 hours before the workshop. Customers must give at least 24 hours' notice to cancel a standard booking. Customers must give at least 2 hours' notice to cancel a premium booking.",
+    "swapped_deadlines": "Customers can transfer a booking to another person up to 2 hours before the workshop. Customers must give at least 2 hours' notice to cancel a standard booking. Customers must give at least 24 hours' notice to cancel a premium booking."
+  },
+  "cases": [
+    {
+      "name": "Supported transfer",
+      "policy": "workshop",
+      "answer": "Customers can transfer a booking to another person up to two hours before the workshop.",
+      "expected": [["Customers can transfer a booking to another person up to two hours before the workshop.", "supported"]]
+    },
+    {
+      "name": "Unsupported cancellation using the transfer deadline",
+      "policy": "workshop",
+      "answer": "Customers can cancel a standard booking up to two hours before the workshop.",
+      "expected": [["Customers can cancel a standard booking up to two hours before the workshop.", "unsupported"]]
+    },
+    {
+      "name": "Mixed answer with an invented price",
+      "policy": "workshop",
+      "answer": "Customers can transfer a booking to another person up to two hours before the workshop, but transfers are free.",
+      "expected": [["Customers can transfer a booking to another person up to two hours before the workshop", "supported"], ["transfers are free.", "unsupported"]]
+    },
+    {
+      "name": "Premium cancellation three hours before the workshop",
+      "policy": "workshop",
+      "answer": "You can cancel a premium booking three hours before the workshop.",
+      "expected": [["You can cancel a premium booking three hours before the workshop.", "supported"]]
+    },
+    {
+      "name": "Same premium cancellation after swapping the deadlines",
+      "policy": "swapped_deadlines",
+      "answer": "You can cancel a premium booking three hours before the workshop.",
+      "expected": [["You can cancel a premium booking three hours before the workshop.", "unsupported"]]
+    }
+  ]
+}
