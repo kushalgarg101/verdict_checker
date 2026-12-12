@@ -39,7 +39,3 @@ uv run --no-project --python 3.12 -m unittest -v
 ```
 
 The unit tests require no model download. They run the three core fixtures with an exact-match baseline and check deadline boundaries and fallback. The default demo also runs the real model. In the deadline pair, the same three-hour cancellation is supported under a two-hour minimum and unsupported under a 24-hour minimum.
-
-## One thing I’d change
-
-I’d improve how the deadline checker identifies which policy sentences affect a claim. Adding an unrelated sentence about reception hours made it hand a valid rescheduling claim to MiniCheck, which rejected it. I’d test that improvement with paired examples where an unrelated detail leaves the verdict unchanged and an applicable exception changes it.
